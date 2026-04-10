@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-beige text-darkBrown min-h-screen;
+    /* This ensures the beige and brown stick even if a component tries to override them */
+    background-color: #fafaf9 !important;
+    color: #451a03 !important;
+  }
+}
+
+/* Global Fix for remaining amber/green bits */
+.text-amber-400, .text-amber-500 {
+  @apply text-accent !important;
+}
+
+.bg-amber-600, .bg-amber-700 {
+  @apply bg-primary !important;
+}
+
+/* Add this to the bottom of index.css */
+input,
+textarea,
+select {
+  color: #451a03 !important;
+  /* Forces text to be dark brown */
+}
+
+input::placeholder {
+  color: #a8a29e !important;
+  /* Makes the "you@example.com" placeholder a nice stone gray */
+}
+
+/* Add to index.css */
+.bg-white p,
+.bg-cream p,
+.bg-beige p {
+  color: #451a03 !important;
+}
+
+.bg-white h1,
+.bg-white h2,
+.bg-white h3,
+.bg-white h5 {
+  color: #451a03 !important;
+}
